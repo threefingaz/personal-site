@@ -1,0 +1,116 @@
+/* The memory card of the workflow as a real object. Built by card.js where there is a real pointer;
+   until then, and everywhere else, the still image inside .card shows. The still has room around
+   the card: the card itself is the middle two thirds, --s wide. --u is 1 px of the original 508 px design.
+   The only shadows here are inside the card's own moulding. */
+/* Perspective works only on direct children, so it sits on the parent of .card-body. */
+.card-live {
+    --s: calc(100cqw / 1.5);
+    --u: calc(var(--s) / 508);
+    position: absolute; inset: calc(100% / 6); perspective: calc(var(--s) * 2.1);
+    -webkit-user-select: none; user-select: none;
+}
+.card-body {
+    --mx: 0; --my: 0; --tilt: 24deg;
+    --depth: calc(var(--s) * 0.0875);
+    position: absolute; inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateX(calc(var(--my) * var(--tilt) * -1)) rotateY(calc(var(--mx) * var(--tilt)));
+}
+/* The body is a stack of slices, back (--z 0) to front (--z 1). No overflow, filter or opacity
+   on .card-body: any of them would flatten the 3D. */
+.card-slice, .card-face, .card-switch, .card-floor {
+    position: absolute;
+    transform: translateZ(calc((var(--z) - 0.5) * var(--depth)));
+}
+.card-slice { inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.card-switch { left: 0.5%; top: 34.2%; width: 2.6%; height: 9.2%; border-radius: 12%; }
+.card-face { --z: 1; inset: 0; clip-path: url(#card-clip); isolation: isolate; background: #1b1b1b; }
+.card-plain { position: absolute; inset: 0; background: url(/starworthy/img/card/card.webp) center / 100% 100%; }
+.card-plastic {
+    position: absolute; inset: 0;
+    background:
+        radial-gradient(ellipse 120% 95% at calc(34% - var(--mx) * 40%) calc(8% - var(--my) * 30%), #ffffff1a, #ffffff0b 45%, transparent 90%),
+        linear-gradient(160deg, transparent 45%, #00000038);
+}
+.card-grit {
+    --spot: radial-gradient(ellipse 105% 85% at var(--gx) var(--gy), #000, #00000080 45%, #00000029 95%);
+    position: absolute; inset: 0;
+    background-size: calc(var(--u) * 145) calc(var(--u) * 145); /* grain size, scales with the card */
+    -webkit-mask: var(--spot); mask: var(--spot);
+}
+/* Two sets of facets facing different ways: as the card turns, different grains light up. */
+.card-grit.a { --gx: calc(30% - var(--mx) * 55%); --gy: calc(8% - var(--my) * 45%); }
+.card-grit.b { --gx: calc(62% - var(--mx) * 95%); --gy: calc(20% - var(--my) * 80%); opacity: 0.7; }
+/* Finger groove: a real hole in the front slices; this is its floor. */
+.card-floor {
+    --z: 0.85;
+    left: 25.6%; top: 89.3%; width: 48.8%; height: 4.7%;
+    border-radius: 99px; overflow: hidden; background: #131313;
+}
+.card-floor .card-grit { -webkit-mask: none; mask: none; opacity: 0.38; }
+.card-floor::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    box-shadow: inset 0 calc(var(--u) * 3) calc(var(--u) * 5) #0000008c, inset 0 0 calc(var(--u) * 3) #00000059;
+}
+.card-dish {
+    position: absolute; left: 11.4%; top: 29.4%; width: 77.2%; height: 53.4%;
+    border-radius: 10.5% / 15.2%;
+    background: linear-gradient(#00000038, #0000000f);
+    box-shadow:
+        inset calc(var(--mx) * var(--u) * 5) calc((5 + var(--my) * 4) * var(--u)) calc(var(--u) * 9) calc(var(--u) * -2) #0009,
+        inset calc(var(--mx) * var(--u) * 3) calc((-3 + var(--my) * 3) * var(--u)) calc(var(--u) * 6) calc(var(--u) * -2) #ffffff21;
+}
+.card-well {
+    position: absolute; left: 15.22%; top: 33.38%; width: 69.56%; height: 45.54%;
+    border-radius: 7.4% / 11.3%;
+    background: #101011;
+    box-shadow:
+        inset calc(var(--mx) * var(--u) * 4) calc((3 + var(--my) * 3) * var(--u)) calc(var(--u) * 4) #000c,
+        0 1px 0 #ffffff2e, 0 -1px 0 #00000073;
+}
+.card-chamfer { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Sticker */
+.card-sticker {
+    position: absolute; left: 15.82%; top: 33.98%; width: 68.36%; height: 44.34%;
+    border-radius: 7% / 10.8%;
+    overflow: hidden; isolation: isolate; background: #6d74c9;
+}
+/* All three images share one frame; the sticker crops it. */
+.card-art { position: absolute; left: 0; top: -2.7%; width: 100%; aspect-ratio: 2000 / 1367; background: center / 100% 100%; }
+.card-base, .card-foil { transform: scale(1.05) translate(calc(var(--mx) * -1%), calc(var(--my) * -1%)); }
+.card-base { background-image: var(--pattern); }
+.card-foil {
+    background-image: repeating-linear-gradient(125deg, #ff4fa0, #ffcf4f, #6dffae, #4fd0ff, #a182ff, #ff4fa0 50%);
+    background-size: 300% 300%;
+    background-position: calc(50% + var(--mx) * 48%) calc(50% + var(--my) * 48%);
+    mix-blend-mode: color; opacity: 0.6;
+}
+/* Bright bands that sweep across: the flash of foil */
+.card-sheen {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(118deg, transparent 0 14%, #ffffffbf 19%, transparent 24%, transparent 38%, #fff6 41%, transparent 45%, transparent 50%);
+    background-size: 260% 260%;
+    background-position: calc(50% + var(--mx) * 49%) calc(50% + var(--my) * 49%);
+    mix-blend-mode: overlay;
+}
+.card-stars {
+    --d: 2.6%; --hue: 150deg;
+    background-image: var(--stars-front);
+    transform: translate(calc(var(--mx) * var(--d)), calc(var(--my) * var(--d)));
+    filter:
+        drop-shadow(calc(var(--mx) * var(--u) * -3) calc((2 + var(--my) * -3) * var(--u)) calc(var(--u) * 3) #1e145a8c)
+        hue-rotate(calc((var(--mx) + var(--my)) * var(--hue))) saturate(1.7);
+}
+/* The mid image also contains the big stars: cut them out so they are not drawn twice. */
+.card-stars.mid {
+    --d: 1%; --hue: -110deg;
+    background-image: var(--stars-mid);
+    -webkit-mask: var(--stars-mid) center / 100% 100%, var(--stars-front) center / 100% 100%;
+    mask: var(--stars-mid) center / 100% 100%, var(--stars-front) center / 100% 100%;
+    -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.card-glare {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at calc(50% + var(--mx) * 45%) calc(50% + var(--my) * 45%), #ffffff8c, #fff0 55%);
+    mix-blend-mode: soft-light;
+}

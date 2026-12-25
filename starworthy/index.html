@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Starworthy: import starred photos from your camera’s card to iPhone</title>
+    <meta name="description" content="Starworthy finds the photos you starred on the camera and adds the originals from the memory card to Photos on iPhone. Check if your camera works." />
+    <link rel="canonical" href="https://alnikitin.com/starworthy/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://alnikitin.com/starworthy/" />
+    <meta property="og:title" content="Starworthy: starred on camera, saved to iPhone" />
+    <meta property="og:description" content="Finds the photos you starred on the camera and adds the originals to Photos." />
+    <meta property="og:image" content="https://alnikitin.com/starworthy/img/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- LAUNCH: add the Smart App Banner with the numeric Apple ID of the app:
+    <meta name="apple-itunes-app" content="app-id=0000000000" /> -->
+    <link rel="icon" href="/starworthy/img/icon.png" />
+    <link rel="stylesheet" href="/starworthy/style.css" />
+    <link rel="stylesheet" href="/starworthy/card.css" />
+    <script src="/starworthy/card.js" defer></script>
+</head>
+<body>
+    <!-- The star shape, reused by every sticker below. -->
+    <svg style="display: none"><path id="star" d="M0-9.5 2.8-3.2 9.6-2.6 4.4 1.9 6 8.6 0 5-6 8.6-4.4 1.9-9.6-2.6-2.8-3.2Z" /></svg>
+
+    <header class="wrap top">
+        <b class="wide">Starworthy</b>
+        <nav aria-label="Starworthy">
+            <a href="#cameras">Cameras</a>
+            <a href="/starworthy/support/">Support</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="wrap hero">
+            <h1>Star it on the camera.<br />
+                Get it on your iPhone.</h1>
+            <p class="lead">Starworthy reads your memory card and imports only the photos you starred into Photos, as full originals. The rest stay on the card.</p>
+            <div class="actions">
+                <a href="#cameras">Will it work with my camera?</a>
+                <!-- LAUNCH: replace this label with Apple's "Download on the App Store" badge, linked to the app.
+                     Apple's badge may only be used once the app is available. See the launch steps in the app
+                     repository: docs/app-store/release-checklist.md -->
+                <span class="soon">Coming soon to the App Store</span>
+            </div>
+        </section>
+
+        <!-- Twelve prints at different distances, in order from far to near: five small ones behind, slightly out
+             of focus, the five starred ones in focus, and two in front, slightly out of focus. --blur is how far a
+             print is from the focus. --z is how near it is, for the script at the end of the page: 0 would be
+             the far wall, 1 the nearest print. .view is the window of the frame that the picture shows through. -->
+        <div class="pile">
+            <figure class="print" style="left: 67%; top: 3%; --width: 8%; --blur: 0.1; --z: 0.15">
+                <span class="view"><img src="/starworthy/img/prints/06.jpg" width="1200" height="800" alt="A seagull against evening clouds" /></span>
+            </figure>
+            <figure class="print" style="left: 48%; top: 0%; --width: 10%; --blur: 0.09; --z: 0.2">
+                <span class="view"><img src="/starworthy/img/prints/04.jpg" width="1200" height="800" alt="White beach huts scattered along a path through the dunes" /></span>
+            </figure>
+            <figure class="print" style="left: 27%; top: 1%; --width: 12%; --blur: 0.08; --z: 0.25">
+                <span class="view"><img src="/starworthy/img/prints/03.jpg" width="1200" height="800" alt="A lighthouse half hidden behind a bush, with two pines in front" /></span>
+            </figure>
+            <figure class="print" style="left: 7%; top: 7%; --width: 14%; --blur: 0.07; --z: 0.3">
+                <span class="view"><img src="/starworthy/img/prints/01.jpg" width="1200" height="800" alt="A lighthouse behind a grassy dune, seen from far away" /></span>
+            </figure>
+            <figure class="print" style="left: 80%; top: 5%; --width: 14%; --blur: 0.07; --z: 0.3">
+                <span class="view"><img src="/starworthy/img/prints/08.jpg" width="1200" height="800" alt="Beach huts far off behind out-of-focus grass" /></span>
+            </figure>
+            <figure class="print starred" style="left: 8%; top: 25%; --width: 28%; --z: 0.55">
+                <span class="view"><img src="/starworthy/img/prints/02.jpg" width="1200" height="800" alt="A white lighthouse with a red lantern beside a stone house at dusk" /></span>
+                <span class="stars" role="img" aria-label="Three stars">
+                    <svg class="star" viewBox="-12 -12 24 24" style="rotate: 1deg"><use href="#star" /></svg>
+                    <svg class="star" viewBox="-12 -12 24 24" style="rotate: -5deg"><use href="#star" /></svg>
+                    <svg class="star" viewBox="-12 -12 24 24" style="rotate: 3deg"><use href="#star" /></svg>
+                </span>
+            </figure>
+            <figure class="print starred" style="left: 67.5%; top: 23%; --width: 26%; --z: 0.6">
+                <span class="view"><img src="/starworthy/img/prints/09.jpg" width="1200" height="800" alt="The sun setting over an empty country road" /></span>
+                <span class="stars" role="img" aria-label="Five stars">
+                    <svg class="star" viewBox="-12 -12 24 24" style="rotate: 2deg"><use href="#star" /></svg>
+                    <svg class="star" viewBox="-12 -12 24 24" style="rotate: 9deg"><use href="#star" /></svg>
+                    <svg class="star" viewBox="-12 -12 24 24" style="rotate: -8deg"><use href="#star" /></svg>
+                    <svg class="star" viewBox="-12 -12 24 24" style="rotate: 7deg"><use href="#star" /></svg>
+                    <svg class="star" viewBox="-12 -12 24 24" style="rotate: -3deg"><use href="#star" /></svg>
+                </span>
+            </figure>
+            <figure class="print starred" style="left: 33%; top: 11%; --width: 33%; --z: 0.75">
+                <span class="view"><img src="/starworthy/img/prints/05.jpg" width="1200" height="800" alt="A row of beach huts with colorful roofs above tall dune grass" /></span>
+                <span class="stars" role="img" aria-label="Four stars">
+                    <svg class="star" viewBox="-12 -12 24 24" style="rotate: -8deg"><use href="#star" /></svg>
+                    <svg class="star" viewBox="-12 -12 24 24" style="rotate: -7deg"><use href="#star" /></svg>
+                    <svg class="star" viewBox="-12 -12 24 24" style="rotate: 8deg"><use href="#star" /></svg>
+                    <svg class="star" viewBox="-12 -12 24 24" style="rotate: -6deg"><use href="#star" /></svg>
+                </span>
+            </figure>
+            <figure class="print starred" style="left: 23%; top: 54%; --width: 29%; --z: 0.8">
+                <span class="view"><img src="/starworthy/img/prints/07.jpg" width="1200" height="800" alt="A weathered white hut in the grass by the sea" /></span>
+                <span class="stars" role="img" aria-label="One star">
+                    <svg class="star" viewBox="-12 -12 24 24" style="rotate: -8deg"><use href="#star" /></svg>
+                </span>
+            </figure>
+            <figure class="print starred" style="left: 53%; top: 56%; --width: 25%; --z: 0.7">
+                <span class="view"><img src="/starworthy/img/prints/12.jpg" width="1200" height="800" alt="A model sailing ship hanging by a bright church window" /></span>
+                <span class="stars" role="img" aria-label="Two stars">
+                    <svg class="star" viewBox="-12 -12 24 24" style="rotate: -7deg"><use href="#star" /></svg>
+                    <svg class="star" viewBox="-12 -12 24 24" style="rotate: 4deg"><use href="#star" /></svg>
+                </span>
+            </figure>
+            <figure class="print" style="left: 1%; top: 68%; --width: 25%; --blur: 0.12; --z: 1.15">
+                <span class="view"><img src="/starworthy/img/prints/10.jpg" width="1200" height="800" alt="A pale sun over dark trees and low hills" /></span>
+            </figure>
+            <figure class="print" style="left: 74%; top: 65%; --width: 26%; --blur: 0.12; --z: 1.1">
+                <span class="view"><img src="/starworthy/img/prints/11.jpg" width="1200" height="800" alt="The sea behind a broken wooden fence" /></span>
+            </figure>
+        </div>
+
+        <!-- Three steps. On wide screens the objects and captions overlap in one composition (see .steps). -->
+        <section class="wrap how" aria-label="How it works">
+            <ol class="steps">
+                <li class="step-star">
+                    <figure>
+                        <div class="print starred">
+                            <img src="/starworthy/img/prints/05.jpg" width="1200" height="800" alt="A print of the beach huts" />
+                            <span class="stars" role="img" aria-label="Four stars">
+                                <svg class="star" viewBox="-12 -12 24 24"><use href="#star" /></svg>
+                                <svg class="star" viewBox="-12 -12 24 24"><use href="#star" /></svg>
+                                <svg class="star" viewBox="-12 -12 24 24"><use href="#star" /></svg>
+                                <svg class="star" viewBox="-12 -12 24 24"><use href="#star" /></svg>
+                            </span>
+                        </div>
+                    </figure>
+                    <div class="caption">
+                        <h2>Star the good ones.</h2>
+                        <p>Star photos as you review them on the camera. One star is enough.</p>
+                    </div>
+                </li>
+                <li class="step-card">
+                    <figure>
+                        <!-- card.js puts the live card over this still image. -->
+                        <div class="card"><img src="/starworthy/img/card.webp" width="900" height="900" alt="A black memory card with a shiny star-pattern sticker" /></div>
+                    </figure>
+                    <div class="caption">
+                        <h2>Open Starworthy.</h2>
+                        <p>Plug a card reader into your iPhone, tap Choose Folder and pick your card.</p>
+                    </div>
+                </li>
+                <li class="step-phone">
+                    <figure>
+                        <img src="/starworthy/img/phone-grid.webp" width="900" height="1800" alt="Starworthy on an iPhone: 21 starred photos, all selected, above an Import 21 Photos button" />
+                    </figure>
+                    <div class="caption">
+                        <h2>Tap Import.</h2>
+                        <p>Your starred photos are already selected. One tap imports them into Photos.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- The camera lists. The evidence for every model is in the app repository:
+             docs/app-store/camera-compatibility.md. The finder reads these lists: data-v on the row is
+             the verdict, data-m marks a model, <small> is its note, data-also lists models a range covers.
+             The h4 is also the maker's name in the answer: a new kind of heading needs a change in the script.
+             A newly tested model goes next to the A7C. -->
+        <section class="cameras" id="cameras">
+            <div class="sheet">
+                <h2>Will it work with my camera?</h2>
+                <div class="row first">
+                    <p class="rail">Your camera has to save the star inside the photo file. Only the Sony A7C is tested so far. The rest comes from manuals, sample files, firmware notes and user reports, last checked in December 2026.</p>
+                    <!-- Shown by the script below; without JavaScript the lists are complete on their own. -->
+                    <input class="finder" id="camera" type="search" placeholder="Find your camera" aria-label="Find your camera" autocomplete="off" autocapitalize="characters" spellcheck="false" hidden />
+                    <ul class="answer" id="answer" aria-live="polite"></ul>
+                </div>
+                <div class="row tested" data-v="tested">
+                    <div class="rail">
+                        <h3>Tested</h3>
+                        <p>Checked with 887 JPEGs straight from the camera.</p>
+                    </div>
+                    <p class="model"><span data-m>Sony A7C</span></p>
+                </div>
+                <div class="row" data-v="likely">
+                    <div class="rail">
+                        <h3>Most likely works</h3>
+                        <p>These cameras let you star photos, and the evidence points to the star being saved inside the photo file. Not tested with Starworthy yet.</p>
+                    </div>
+                    <div class="brands">
+                        <div class="brand">
+                            <h4>Sony Alpha</h4>
+                            <ul>
+                                <li data-m>A1</li>
+                                <li data-m>A1 II</li>
+                                <li data-m>A9 <small>firmware 5.00 or later</small></li>
+                                <li data-m>A9 II</li>
+                                <li data-m>A9 III</li>
+                                <li data-m>A7 III</li>
+                                <li data-m>A7 IV</li>
+                                <li data-m>A7 V</li>
+                                <li data-m>A7R III</li>
+                                <li data-m>A7R IV</li>
+                                <li data-m>A7R V</li>
+                                <li data-m>A7R VI</li>
+                                <li data-m>A7S III</li>
+                                <li data-m>A7C II</li>
+                                <li data-m>A7CR</li>
+                                <li data-m>A6100</li>
+                                <li data-m>A6400</li>
+                                <li data-m>A6600</li>
+                                <li data-m>A6700</li>
+                            </ul>
+                        </div>
+                        <div class="brand">
+                            <h4>Sony ZV and FX</h4>
+                            <ul>
+                                <li data-m>ZV-E1</li>
+                                <li data-m>ZV-E10</li>
+                                <li data-m>ZV-E10 II</li>
+                                <li data-m>ZV-1</li>
+                                <li data-m>ZV-1 II</li>
+                                <li data-m>ZV-1F</li>
+                                <li data-m>FX2</li>
+                                <li data-m>FX3</li>
+                                <li data-m>FX30</li>
+                            </ul>
+                        </div>
+                        <div class="brand">
+                            <h4>Sony compacts</h4>
+                            <ul>
+                                <li data-m>RX100 VA</li>
+                                <li data-m>RX100 VI</li>
+                                <li data-m>RX100 VII</li>
+                                <li data-m>RX1R III</li>
+                                <li data-m>RX10 V</li>
+                                <li data-m>RX0 II</li>
+                                <li data-m>HX99</li>
+                            </ul>
+                        </div>
+                        <div class="brand">
+                            <h4>Canon</h4>
+                            <ul>
+                                <li data-m>EOS R1</li>
+                                <li data-m>EOS R3</li>
+                                <li data-m>EOS R5</li>
+                                <li data-m>EOS R5 II</li>
+                                <li data-m>EOS R6</li>
+                                <li data-m>EOS R6 II</li>
+                                <li data-m>EOS R6 III</li>
+                                <li data-m>EOS R6 V</li>
+                                <li data-m>EOS R7</li>
+                                <li data-m>EOS R8</li>
+                                <li data-m>EOS R10</li>
+                                <li data-m>EOS R50</li>
+                                <li data-m>EOS R50 V</li>
+                                <li data-m>EOS R100</li>
+                                <li data-m>EOS RP</li>
+                                <li data-m>EOS M50 II</li>
+                                <li data-m>EOS 5D III</li>
+                                <li data-m>EOS 5D IV</li>
+                                <li data-m>EOS 1D X III</li>
+                                <li data-m>EOS 750D / T6i</li>
+                                <li data-m>EOS 850D / T8i</li>
+                                <li data-m>PowerShot V1</li>
+                                <li data-m>PowerShot V10</li>
+                            </ul>
+                        </div>
+                        <div class="brand">
+                            <h4>Nikon</h4>
+                            <ul>
+                                <li data-m>Z5</li>
+                                <li data-m>Z5 II</li>
+                                <li data-m>Z6</li>
+                                <li data-m>Z6 II</li>
+                                <li data-m>Z6 III</li>
+                                <li data-m>Z7</li>
+                                <li data-m>Z7 II</li>
+                                <li data-m>Z8</li>
+                                <li data-m>Z9</li>
+                                <li data-m>Z30</li>
+                                <li data-m>Z50</li>
+                                <li data-m>Z50 II</li>
+                                <li data-m>Zfc</li>
+                                <li data-m>Zf</li>
+                                <li data-m>ZR</li>
+                                <li data-m>D3500</li>
+                                <li data-m>D5600</li>
+                                <li data-m>D7500</li>
+                                <li data-m>D500</li>
+                                <li data-m>D780</li>
+                                <li data-m>D5</li>
+                                <li data-m>D6</li>
+                            </ul>
+                        </div>
+                        <div class="brand">
+                            <h4>Fujifilm</h4>
+                            <ul>
+                                <li data-m>X-T4</li>
+                                <li data-m>X-T5</li>
+                                <li data-m>X-T50</li>
+                                <li data-m>X-E5</li>
+                                <li data-m>X-Pro3</li>
+                                <li data-m>X100V</li>
+                                <li data-m>X100VI</li>
+                                <li data-m>GFX100RF</li>
+                                <li data-m>X-T3 <small>firmware 4.00 or later</small></li>
+                                <li data-m>X-T30 <small>firmware 1.40 or later</small></li>
+                                <li data-m>GFX 50S <small>firmware 4.00 or later</small></li>
+                                <li data-m>GFX 50R <small>firmware 2.00 or later</small></li>
+                                <li data-m>GFX100 <small>firmware 2.00 or later</small></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" data-v="unclear">
+                    <div class="rail">
+                        <h3>Unclear</h3>
+                        <p>Most of these have a star or a favorite mark, but reports conflict or don’t say if it is saved in the photo file. Test one photo before you rely on it.</p>
+                    </div>
+                    <div class="brands">
+                        <div class="brand">
+                            <h4>OM System</h4>
+                            <ul>
+                                <li data-m>OM-1</li>
+                                <li data-m>OM-1 II</li>
+                                <li data-m>OM-3</li>
+                                <li data-m>OM-5 II</li>
+                            </ul>
+                        </div>
+                        <div class="brand">
+                            <h4>Panasonic</h4>
+                            <ul>
+                                <li data-m>Lumix S9</li>
+                                <li data-m>Lumix GH6</li>
+                                <li data-m>Lumix G90 / G95</li>
+                                <li data-m>Lumix GX80 / GX85</li>
+                            </ul>
+                        </div>
+                        <div class="brand">
+                            <h4>Leica</h4>
+                            <ul>
+                                <li data-m>M11</li>
+                                <li data-m>Q3</li>
+                                <li data-m>SL3</li>
+                            </ul>
+                        </div>
+                        <div class="brand">
+                            <h4>Hasselblad</h4>
+                            <ul>
+                                <li data-m>X2D 100C</li>
+                                <li data-m>X2D II 100C</li>
+                            </ul>
+                        </div>
+                        <div class="brand">
+                            <h4>Nikon</h4>
+                            <ul>
+                                <li data-m>D850</li>
+                                <li data-m>D750</li>
+                                <li data-m>D7200</li>
+                            </ul>
+                        </div>
+                        <div class="brand">
+                            <h4>Canon</h4>
+                            <ul>
+                                <li data-m>EOS R</li>
+                                <li data-m>PowerShot G7 X</li>
+                                <li data-m>PowerShot G7 X II</li>
+                                <li data-m>PowerShot G5 X</li>
+                                <li data-m>PowerShot G3 X</li>
+                            </ul>
+                        </div>
+                        <div class="brand">
+                            <h4>Fujifilm</h4>
+                            <ul>
+                                <li data-m>GFX100S II</li>
+                                <li data-m>X-T2</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" data-v="no">
+                    <div class="rail">
+                        <h3>Doesn’t work</h3>
+                        <p>These either can’t star photos or save the star where other apps can’t read it.</p>
+                    </div>
+                    <div class="brands">
+                        <div class="brand">
+                            <h4>Sony Alpha</h4>
+                            <ul>
+                                <li data-m>A7 II</li>
+                                <li data-m>A7R II</li>
+                                <li data-m>A7S</li>
+                                <li data-m>A7S II</li>
+                                <li data-m>A6300</li>
+                                <li data-m>A6500</li>
+                                <li data-m>A5100</li>
+                                <li data-m>A77 II</li>
+                                <li data-m>A99 II</li>
+                            </ul>
+                        </div>
+                        <div class="brand">
+                            <h4>Sony compacts</h4>
+                            <ul>
+                                <li data-m>RX100 III</li>
+                                <li data-m>RX100 IV</li>
+                                <li data-m>RX100 V</li>
+                                <li data-m>RX10 II</li>
+                                <li data-m>RX10 III</li>
+                                <li data-m>RX10 IV</li>
+                                <li data-m>RX1R II</li>
+                                <li data-m>RX0</li>
+                            </ul>
+                        </div>
+                        <div class="brand">
+                            <h4>Canon</h4>
+                            <ul>
+                                <li data-m>EOS 5D</li>
+                                <li data-m>EOS 5D II</li>
+                                <li data-m data-also="10D 20D 30D 40D">EOS 50D and earlier</li>
+                                <li data-m data-also="300D 350D 400D 450D 500D">EOS 550D and earlier</li>
+                            </ul>
+                        </div>
+                        <div class="brand">
+                            <h4>Fujifilm</h4>
+                            <ul>
+                                <li data-m>X100 <small>the 2011 original</small></li>
+                            </ul>
+                        </div>
+                        <div class="brand">
+                            <h4>Olympus</h4>
+                            <ul>
+                                <li data-m>OM-D E-M5 Mark III</li>
+                                <li data-m>OM-D E-M10 Mark III</li>
+                            </ul>
+                        </div>
+                        <div class="brand">
+                            <h4>Others</h4>
+                            <ul>
+                                <li data-m>Ricoh GR III</li>
+                                <li data-m>Ricoh GR IV</li>
+                                <li data-m>Pentax KP</li>
+                                <li data-m>Sigma fp</li>
+                                <li data-m>Nikon Coolpix P1100</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="rail">
+                        <h3>Not on the list, or unclear?</h3>
+                    </div>
+                    <div class="self-check">
+                        <p>Press play on the camera and look for “Rating” in the playback menu. “Protect” is a different thing and doesn’t count.</p>
+                        <p>If Rating is there, star one JPEG or HEIF photo and open the card in Starworthy. If the photo shows up, your camera works. <a href="mailto:mail@alnikitin.com?subject=Starworthy%3A%20my%20camera">Tell me the result</a> and I’ll update the list.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="wrap know">
+            <h2>What to know</h2>
+            <div class="fact">
+                <h3>What you need</h3>
+                <p>An iPhone with iOS&nbsp;18 or later and a card reader that shows the card in the Files app. The camera itself doesn’t connect to the app, by cable or by Wi-Fi.</p>
+            </div>
+            <div class="fact">
+                <h3>JPEG and HEIF</h3>
+                <p>RAW and video aren’t imported. If you shoot RAW&nbsp;+&nbsp;JPEG, the app looks at the JPEG and leaves the RAW on the card. If you shoot only RAW, it finds nothing. HEIF works with sample files from a Sony camera, but a photo starred on a HEIF camera hasn’t been confirmed yet.</p>
+            </div>
+            <div class="fact">
+                <h3>Full originals, card untouched</h3>
+                <p>The file in Photos is the file from the card: full size, with its color and camera data. Nothing on the card is deleted, moved or changed.</p>
+            </div>
+            <div class="fact">
+                <h3>Nothing imported twice</h3>
+                <p>Plug in the same card later and only starred photos you haven’t imported yet are offered. The app remembers what it imported for as long as it stays installed.</p>
+            </div>
+            <div class="fact">
+                <h3>Set a minimum</h3>
+                <p>Use all five stars? Import only photos with three stars or more, or only five-star ones.</p>
+            </div>
+            <div class="fact">
+                <h3>Private</h3>
+                <p>No account, no ads, no tracking, no data collected. The app asks only for permission to add photos and can’t see your Photos library.</p>
+            </div>
+        </section>
+
+        <section class="wrap closing">
+            <h2>Star it on the camera. Get it on your iPhone.</h2>
+            <div class="actions">
+                <!-- LAUNCH: replace this label with the App Store badge too, the same way as in the hero. -->
+                <span class="soon">Coming soon to the App Store</span>
+            </div>
+        </section>
+    </main>
+
+    <footer class="wrap footer">
+        <nav aria-label="Footer">
+            <a href="/starworthy/support/">Support</a>
+            <a href="/starworthy/privacy/">Privacy policy</a>
+        </nav>
+        <p>Starworthy is an independent app made by <a href="/">Aleksei Nikitin</a>. It is not affiliated with or endorsed by any camera maker; camera names are used only to describe compatibility. Apple, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
+    </footer>
+    <script>
+    {
+        // Looks the typed name up in the lists above, so the page has one source of truth.
+        // Answers are always set as text, never as HTML: ?q= can hold anything.
+        // A maker is known by its names and by how its model codes begin: "ILME-FX3", "DC-S9".
+        const makers = ["sony|alpha|ilc[ea]|ilme|dsc", "canon|eos|rebel|powershot", "nikon|coolpix", "fujifilm|fuji|finepix", "panasonic|lumix|dmc|dc",
+            "olympus|om systems?|om-?d", "leica", "hasselblad", "ricoh", "pentax", "sigma"].map((words) => new RegExp(`\\b(${words})`, "g"));
+        const makerOf = (s) => makers.find((maker) => s.toLowerCase().search(maker) >= 0);
+        const roman = ["", "", "ii", "iii", "iv", "v", "vi", "vii"];
+        // The bare model: "Sony Alpha 7 Mark 3", "ILCE-7M3" and "A7 III" all become "a7iii".
+        const plain = (s) => makers.reduce((text, maker) => text.replace(maker, ""),
+            s.toLowerCase().replace(/α/g, "a").replace(/\b(alpha|ilc[ea])[\s-]*(?=\d)/g, "a").replace(/ and earlier$/, ""))
+            .replace(/[^a-z0-9]/g, "")
+            // "7m3" and "1dxmark3" end in a mark; the "m5" in "m50" is not one.
+            .replace(/(\d[a-z]{0,2}?)(?:mark|mk|m)([1-7])(?!\d)/, (_, model, n) => model + roman[n])
+            // "a7markii" is "a7ii"; "a7marki" is the first one, plain "a7".
+            .replace(/(mark|mk)(i$)?/, "");
+        const verdicts = {
+            tested: "tested with JPEGs. It works",
+            likely: "most likely works, not tested",
+            unclear: "unclear",
+            no: "doesn’t work",
+        };
+        const cameras = [...document.querySelectorAll("#cameras [data-m]")].map((el) => {
+            const name = el.firstChild.textContent.trim();
+            const note = el.querySelector("small")?.textContent;
+            const names = name.split(" / ");
+            const brand = el.closest(".brand")?.querySelector("h4").textContent.replace(/ (Alpha|ZV and FX|compacts)$/, "") ?? "";
+            return {
+                el,
+                maker: makerOf(`${brand} ${name}`),
+                key: plain(names[0]),
+                // Other names count only when typed in full: "T6" is not the "EOS 750D / T6i".
+                also: [name, ...names.slice(1), ...(el.dataset.also ?? "").split(" ")].map(plain).filter(Boolean),
+                line: `${brand && brand !== "Others" ? brand + " " : ""}${name}${note ? ` (${note})` : ""}: ${verdicts[el.closest("[data-v]").dataset.v]}.`,
+            };
+        });
+        const section = document.getElementById("cameras");
+        const input = document.getElementById("camera");
+        const answer = document.getElementById("answer");
+        const find = () => {
+            const query = plain(input.value);
+            const maker = makerOf(input.value);
+            const inBrand = cameras.filter((c) => query && (!maker || c.maker === maker));
+            const exact = (c, name = query) => c.key === name || c.also.includes(name);
+            const starts = (c) => c.key.startsWith(query);
+            // Part of a name counts from its start or from its number ("7 III"), and "II" is not the start of "III".
+            const part = new RegExp(`(^|[a-z](?=\\d))${query}${query.endsWith("ii") ? "(?!i)" : ""}`);
+            let found = inBrand.filter((c) => exact(c) || part.test(c.key));
+            // "A7 3" means "A7 III", but only if nothing is called "A7 3".
+            if (!found.length) found = inBrand.filter((c) => exact(c, query.replace(/[2-7]$/, (n) => roman[n])));
+            found.sort((a, b) => exact(b) - exact(a) || starts(b) - starts(a) || a.key.length - b.key.length);
+            for (const c of cameras) c.el.classList.toggle("hit", found.includes(c));
+            section.classList.toggle("searching", !!query);
+            const lines = found.slice(0, 3).map((c) => c.line);
+            if (found.length > 3) lines.push(`And ${found.length - 3} more, highlighted below.`);
+            if (query && !found.length) lines.push("Not on the list yet. See how to check it yourself below.");
+            if (!query && input.value.trim()) lines.push("Now add the model.");
+            answer.replaceChildren(...lines.map((line) => Object.assign(document.createElement("li"), { textContent: line })));
+        };
+        input.hidden = false;
+        input.addEventListener("input", find);
+        const q = new URLSearchParams(location.search).get("q");
+        if (q) input.value = q;
+        // Also covers text the browser put back after Back or a reload.
+        if (input.value) find();
+    }
+    {
+        // The pile has depth: as the mouse moves over it, prints shift by their distance (--z in the HTML).
+        // The CSS does the moving, and only where there is a real pointer and motion is welcome.
+        const pile = document.querySelector(".pile");
+        const moves = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
+        const part = (v, size) => Math.max(-1, Math.min(1, (v / size) * 2 - 1));
+        let waiting = 0;
+        const look = (x, y) => {
+            cancelAnimationFrame(waiting);
+            waiting = requestAnimationFrame(() => {
+                pile.style.setProperty("--px", x.toFixed(3));
+                pile.style.setProperty("--py", y.toFixed(3));
+            });
+        };
+        pile.addEventListener("pointermove", (e) => {
+            if (e.pointerType !== "mouse" || !moves.matches) return;
+            const r = pile.getBoundingClientRect();
+            look(part(e.clientX - r.left, r.width), part(e.clientY - r.top, r.height));
+        });
+        pile.addEventListener("pointerleave", () => look(0, 0));
+    }
+    </script>
+</body>
+</html>
