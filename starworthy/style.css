@@ -177,6 +177,11 @@ h1 {
     padding: calc(var(--width) * .024);
     filter: blur(calc(var(--blur, 0) * var(--unit)));
 }
+/* An out-of-focus print is cut at its own edge. Safari draws stray lines just outside a slightly
+   blurred box; the cut removes them, and the edge of the paper stays crisp. */
+.pile .print:not(.starred) {
+    clip-path: inset(0);
+}
 .print.starred {
     background: var(--paper);
 }
@@ -501,32 +506,46 @@ h1 {
     .pile {
         aspect-ratio: 390 / 250;
     }
+    /* One row per step. The caption sets the height of its row and the object is centred on it,
+       so the three captions and the three objects keep one rhythm whatever their own heights.
+       A tall object, the phone, reaches into the gaps above and below its row. */
     .steps {
         display: grid;
-        gap: 26px;
+        gap: 52px;
+        max-width: 460px;
+        padding-bottom: 30px;
         aspect-ratio: auto;
     }
     .steps li {
         display: grid;
-        grid-template-columns: 96px 1fr;
+        grid-template-columns: clamp(84px, 25vw, 96px) 1fr;
         gap: 18px;
         align-items: center;
+        min-height: 88px;
     }
     .steps figure, .steps .caption {
         position: static;
         width: auto;
     }
-    .step-card .card {
-        scale: 1.4;
+    .steps figure {
+        display: grid;
+        z-index: auto;
+        align-content: center;
+        height: 0;
     }
-    /* The whole phone, a little wider than its column: the image has empty room around the phone. */
+    .step-star .star {
+        width: 22px;
+    }
+    .step-card .card {
+        scale: 1.2;
+    }
+    /* The whole phone. Its image has empty room around the phone, about a tenth on each side. */
     .step-phone figure {
-        height: auto;
         aspect-ratio: auto;
     }
     .step-phone img {
-        height: 220px;
-        margin: -10px -7px;
+        justify-self: center;
+        height: 164px;
     }
     .row, .fact, .footer {
         grid-template-columns: 1fr;
@@ -550,7 +569,7 @@ h1 {
    the pointer, give up a little of their sharpness. */
 @media (hover: hover) {
     .pile .print {
-        transition: filter .35s ease-out, translate .6s cubic-bezier(.2, .7, .3, 1);
+        transition: filter .35s ease-out;
     }
     .pile .print:hover {
         filter: blur(0px);
@@ -593,19 +612,28 @@ h1 {
         translate: calc(var(--px, 0) * var(--z, 0) * var(--slip)) calc(var(--py, 0) * var(--z, 0) * var(--slip));
     }
 }
-/* With a mouse the drift is eased. On a touch screen it follows the scroll directly, and goes
-   further, because the pile is small there. */
+/* With a mouse the drift is eased. On a touch screen it follows the scroll directly, and on a
+   phone it goes further, because the pile is small there. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .pile .print {
+        transition: filter .35s ease-out, translate .6s cubic-bezier(.2, .7, .3, 1);
+    }
     .pile .print img {
         transition: translate .6s cubic-bezier(.2, .7, .3, 1);
     }
 }
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
     .pile {
+        --go-y: 1.2;
+        --slip: -1.5%;
+    }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+    .pile {
         --go-y: 4;
         --slip: -4%;
     }
     .pile .print img {
-        scale: 1.1;
+        scale: 1.12;
     }
 }

@@ -572,13 +572,17 @@
         const moves = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
         const scrolls = matchMedia("(hover: none) and (prefers-reduced-motion: no-preference)");
         const part = (v, size) => Math.max(-1, Math.min(1, (v / size) * 2 - 1));
-        let waiting = 0;
+        let waiting = 0, last = "";
+        const set = (x, y) => {
+            const next = `${x.toFixed(3)} ${y.toFixed(3)}`;
+            if (next === last) return; // the pile is out of sight, or nothing moved
+            last = next;
+            pile.style.setProperty("--px", x.toFixed(3));
+            pile.style.setProperty("--py", y.toFixed(3));
+        };
         const look = (x, y) => {
             cancelAnimationFrame(waiting);
-            waiting = requestAnimationFrame(() => {
-                pile.style.setProperty("--px", x.toFixed(3));
-                pile.style.setProperty("--py", y.toFixed(3));
-            });
+            waiting = requestAnimationFrame(() => set(x, y));
         };
         pile.addEventListener("pointermove", (e) => {
             if (e.pointerType !== "mouse" || !moves.matches) return;
@@ -587,15 +591,24 @@
         });
         pile.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && look(0, 0));
         // Where the middle of the pile is in the window: -1 as it leaves at the top, 1 as it comes in below.
-        const place = () => {
+        // The window's height is read anew only when its width changes: Safari on iPhone changes the height
+        // each time its toolbar hides or shows, and the pile would jump.
+        let width = innerWidth, height = innerHeight;
+        const place = (now) => {
             if (!scrolls.matches) return;
             const r = pile.getBoundingClientRect();
-            look(0, Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / (innerHeight / 2 + r.height / 2))));
+            (now === true ? set : look)(0, Math.max(-1, Math.min(1, (r.top + r.height / 2 - height / 2) / (height / 2 + r.height / 2))));
         };
         addEventListener("scroll", place, { passive: true });
-        addEventListener("resize", place);
-        scrolls.addEventListener("change", () => (scrolls.matches ? place() : look(0, 0)));
-        place();
+        addEventListener("resize", () => {
+            if (innerWidth === width) return;
+            width = innerWidth;
+            height = innerHeight;
+            place();
+        });
+        // Back to rest when the kind of pointer or the wish for less motion changes.
+        for (const query of [moves, scrolls]) query.addEventListener?.("change", () => (scrolls.matches ? place() : look(0, 0)));
+        place(true); // at once, so the pile is not drawn at rest first
     }
     </script>
 </body>
