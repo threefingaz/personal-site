@@ -565,10 +565,12 @@
         if (input.value) find();
     }
     {
-        // The pile has depth: as the mouse moves over it, prints shift by their distance (--z in the HTML).
-        // The CSS does the moving, and only where there is a real pointer and motion is welcome.
+        // The pile has depth: prints shift by their distance (--z in the HTML), with the mouse as it moves
+        // over the pile, and on a touch screen with the page as it scrolls. The CSS does the moving, and
+        // only where motion is welcome.
         const pile = document.querySelector(".pile");
         const moves = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
+        const scrolls = matchMedia("(hover: none) and (prefers-reduced-motion: no-preference)");
         const part = (v, size) => Math.max(-1, Math.min(1, (v / size) * 2 - 1));
         let waiting = 0;
         const look = (x, y) => {
@@ -583,7 +585,17 @@
             const r = pile.getBoundingClientRect();
             look(part(e.clientX - r.left, r.width), part(e.clientY - r.top, r.height));
         });
-        pile.addEventListener("pointerleave", () => look(0, 0));
+        pile.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && look(0, 0));
+        // Where the middle of the pile is in the window: -1 as it leaves at the top, 1 as it comes in below.
+        const place = () => {
+            if (!scrolls.matches) return;
+            const r = pile.getBoundingClientRect();
+            look(0, Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / (innerHeight / 2 + r.height / 2))));
+        };
+        addEventListener("scroll", place, { passive: true });
+        addEventListener("resize", place);
+        scrolls.addEventListener("change", () => (scrolls.matches ? place() : look(0, 0)));
+        place();
     }
     </script>
 </body>

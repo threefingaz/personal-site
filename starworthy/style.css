@@ -519,15 +519,14 @@ h1 {
     .step-card .card {
         scale: 1.4;
     }
-    /* Only the upper part of the phone shows, cropped to the row. */
+    /* The whole phone, a little wider than its column: the image has empty room around the phone. */
     .step-phone figure {
-        height: 150px;
+        height: auto;
         aspect-ratio: auto;
-        overflow: hidden;
     }
     .step-phone img {
-        height: 190px;
-        margin: -20px 0 0 -18px;
+        height: 220px;
+        margin: -10px -7px;
     }
     .row, .fact, .footer {
         grid-template-columns: 1fr;
@@ -567,24 +566,46 @@ h1 {
     }
 }
 
-/* Movement, for those who have not asked for less of it. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    /* Depth: the script gives the pointer's place over the pile as --px and --py, from -1 to 1.
-       Every print drifts against the pointer, the nearer the more (--z in the HTML), as things do
-       when you move your head. A print that drifts past the edge of a narrow window is cut there
-       instead of making the page scroll sideways. */
+/* Movement, for those who have not asked for less of it.
+   Depth: the script at the end of the page gives --px and --py, from -1 to 1. With a mouse they are
+   the pointer's place over the pile, and every print drifts against it, the nearer the more (--z in
+   the HTML), as things do when you move your head. On a touch screen --py is the pile's place in
+   the window, so near prints pass faster than far ones as the page scrolls. --go is how far the
+   nearest print goes, in --unit. A print that drifts past the edge of a narrow window is cut there
+   instead of making the page scroll sideways. */
+@media (prefers-reduced-motion: no-preference) {
     main {
         overflow-x: clip;
     }
+    .pile {
+        --go-x: -1.6;
+        --go-y: -.9;
+        --slip: 1.5%;
+    }
     .pile .print {
-        translate: calc(var(--px, 0) * var(--z, 0) * var(--unit) * -1.6) calc(var(--py, 0) * var(--z, 0) * var(--unit) * -.9);
+        translate: calc(var(--px, 0) * var(--z, 0) * var(--unit) * var(--go-x)) calc(var(--py, 0) * var(--z, 0) * var(--unit) * var(--go-y));
     }
     /* The picture lies a little behind its frame, as behind a window, so it follows the frame only
-       part of the way. It is 4% larger than the opening (the one thing here that also shows at rest)
-       and drifts back by at most 1.75% of its size, so its edge never shows. */
+       part of the way: it slips back by --slip of its size. It is a little larger than the opening
+       (the one thing here that also shows at rest), so its edge never shows. */
     .pile .print img {
         scale: 1.04;
-        translate: calc(var(--px, 0) * var(--z, 0) * 1.5%) calc(var(--py, 0) * var(--z, 0) * 1.5%);
+        translate: calc(var(--px, 0) * var(--z, 0) * var(--slip)) calc(var(--py, 0) * var(--z, 0) * var(--slip));
+    }
+}
+/* With a mouse the drift is eased. On a touch screen it follows the scroll directly, and goes
+   further, because the pile is small there. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .pile .print img {
         transition: translate .6s cubic-bezier(.2, .7, .3, 1);
+    }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+    .pile {
+        --go-y: 4;
+        --slip: -4%;
+    }
+    .pile .print img {
+        scale: 1.1;
     }
 }
