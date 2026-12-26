@@ -611,8 +611,8 @@ h1 {
         translate: calc(var(--px, 0) * var(--z, 0) * var(--slip)) calc(var(--py, 0) * var(--z, 0) * var(--slip));
     }
 }
-/* With a mouse the drift is eased. On a touch screen it follows the scroll directly, and on a
-   phone it goes further, because the pile is small there. */
+/* With a mouse the drift is eased. On a touch screen it follows the scroll directly and goes
+   further, because scrolling is the only thing that moves it there. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .pile .print {
         transition: filter .35s ease-out, translate .6s cubic-bezier(.2, .7, .3, 1);
@@ -622,12 +622,6 @@ h1 {
     }
 }
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
-    .pile {
-        --go-y: 1.2;
-        --slip: -1.5%;
-    }
-}
-@media (hover: none) and (prefers-reduced-motion: no-preference) and (max-width: 760px) {
     .pile {
         --go-y: 4;
         --slip: -4%;
